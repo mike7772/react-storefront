@@ -29,10 +29,10 @@ fragment PaymentGatewayFragment on PaymentGateway {
 	id
 	name
 	currencies
-	config {
-		field
-		value
-	}
+	# config {
+	# 	field
+	# 	value
+	# }
 }
 
 fragment CheckoutFragment on Checkout {

@@ -5,6 +5,18 @@ const config = {
 			{
 				hostname: "*",
 			},
+			{
+				protocol: "http",
+				hostname: "localhost",
+				port: "8000",
+				pathname: "/**",
+			},
+			{
+				protocol: "http",
+				hostname: "127.0.0.1",
+				port: "8000",
+				pathname: "/**",
+			},
 		],
 	},
 	typedRoutes: false,
@@ -15,6 +27,14 @@ const config = {
 			: process.env.NEXT_OUTPUT === "export"
 				? "export"
 				: undefined,
+	async rewrites() {
+		return [
+			{
+				source: "/graphql",
+				destination: process.env.SALEOR_API_URL || "http://localhost:8000/graphql/",
+			},
+		];
+	},
 };
 
 export default config;

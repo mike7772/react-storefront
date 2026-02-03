@@ -39,7 +39,8 @@ export const usePaymentGatewaysInitialize = () => {
 					const parsedConfigs = (data.gatewayConfigs || []) as ParsedPaymentGateways;
 
 					if (!parsedConfigs.length) {
-						throw new Error("No available payment gateways");
+						// throw new Error("No available payment gateways");
+						console.warn("No available payment gateways");
 					}
 
 					setGatewayConfigs(parsedConfigs);

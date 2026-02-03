@@ -1,5 +1,6 @@
 import { compact } from "lodash-es";
 import { adyenGatewayId } from "./AdyenDropIn/types";
+import { dummyGatewayId, codGatewayId } from "./DummyDropIn/types";
 import { stripeV2GatewayId } from "./StripeV2DropIn/types";
 import {
 	type CheckoutAuthorizeStatusEnum,
@@ -12,7 +13,12 @@ import { type MightNotExist } from "@/checkout/lib/globalTypes";
 import { getUrl, type ParamBasicValue } from "@/checkout/lib/utils/url";
 import { type PaymentStatus } from "@/checkout/sections/PaymentSection/types";
 
-export const supportedPaymentGateways = [adyenGatewayId, stripeV2GatewayId] as const;
+export const supportedPaymentGateways = [
+	adyenGatewayId,
+	stripeV2GatewayId,
+	dummyGatewayId,
+	codGatewayId,
+] as const;
 
 export const getFilteredPaymentGateways = (
 	paymentGateways: MightNotExist<PaymentGateway[]>,

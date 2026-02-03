@@ -29,5 +29,13 @@ export const usePayments = () => {
 		}
 	}, [completingCheckout, onCheckoutComplete, paymentStatus]);
 
-	return { fetching, availablePaymentGateways };
+	// Merge initialized gateways with raw gateways to ensure those that failed initialization (or don't need it) are still present
+	const mergedGateways = [
+		...availablePaymentGateways,
+		...checkout.availablePaymentGateways.filter(
+			(raw) => !availablePaymentGateways.find((init) => init.id === raw.id),
+		),
+	];
+
+	return { fetching, availablePaymentGateways: mergedGateways };
 };
